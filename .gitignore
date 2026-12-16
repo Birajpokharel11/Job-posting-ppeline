@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# macOS
+.DS_Store
+
+# Logs (dbt writes these wherever it runs)
+logs/
+*.log
+
+# DuckDB database files (rebuilt by the pipeline)
+*.duckdb
+*.duckdb.wal
+
+# dbt build output and installed packages
+target/
+dbt_packages/
+dbt_internal_packages/
+.user.yml
+
+# Secrets
+.env

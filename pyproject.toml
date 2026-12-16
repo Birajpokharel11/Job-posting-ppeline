@@ -1,0 +1,20 @@
+[project]
+name = "job-posting-ppeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Biraj Pokharel", email = "54663280+Birajpokharel11@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "dbt>=2.0.20",
+    "duckdb>=2.0.1",
+]
+
+[project.scripts]
+job-posting-ppeline = "job_posting_ppeline:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
