@@ -1,0 +1,79 @@
+models:
+  - name: job_postings #  Must match the filename of a model -- including case sensitivity.
+
+    description: >
+      Cleaned postings: one row per job returned by a successful search.
+      Failed searches (error rows) are removed. The same job can appear
+      more than once if it was found on different days or by different searches.
+    config:              # same level as description and columns
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: >
+          Google Jobs identifier for the posting. Not unique in this model:
+          the same job shows up in repeated searches.
+      - name: job_title
+        description: Job title as written in the posting, e.g. "Senior Data Engineer".
+      - name: company_name
+        description: Name of the hiring company.
+      - name: job_location
+        description: Where the job is located, as free text, e.g. "Northbrook, IL".
+      - name: job_via
+        description: Website the posting was published on, e.g. "Dice.com" or "LinkedIn".
+      - name: job_schedule_type
+        description: >
+          Employment type: Full-time, Part-time, Contractor, Internship,
+          or a combination such as "Full-time and Part-time". Can be null.
+      - name: job_work_from_home
+        description: >
+          True when the posting is marked as remote. Null (not false) means
+          the posting did not say it was remote.
+      - name: search_date
+        description: Date the scrape was run.
+      - name: search_term
+        description: >
+          Role searched for to find the posting: "Data Analyst",
+          "Data Engineer" or "Data Scientist".
+
+  - name: jobs_per_month
+    description: >
+      Number of postings per month for each role. One row per month and role,
+      built from job_postings. Counts rows, so a job found in several searches
+      is counted each time.
+    config:              # same level as description and columns
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: >
+          First day of the month the searches were run in (search_date rounded
+          down to the month), e.g. 2025-07-01.
+      - name: role
+        description: >
+          Role searched for (search_term from job_postings): "Data Analyst",
+          "Data Engineer" or "Data Scientist".
+      - name: postings
+        description: >
+          Number of posting rows for that month and role. Not distinct jobs:
+          the same job_id can be counted more than once.
+
+  - name: top_locations
+    description: >
+      The 10 job locations with the most postings, across all months and roles.
+      One row per location, sorted from most to fewest postings. Built from job_postings.
+    config:              # same level as description and columns
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: >
+          Job location as free text, e.g. "New York, NY" or "Singapore".
+          "Anywhere" means remote jobs.
+      - name: postings
+        description: >
+          Number of posting rows at that location. Not distinct jobs:
+          the same job_id can be counted more than once.
