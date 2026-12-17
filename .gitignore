@@ -16,15 +16,7 @@ wheels/
 logs/
 *.log
 
-# DuckDB database files (rebuilt by the pipeline)
-*.duckdb
-*.duckdb.wal
 
-# dbt build output and installed packages
-target/
-dbt_packages/
-dbt_internal_packages/
-.user.yml
-
+ 
 # Secrets
 .env
