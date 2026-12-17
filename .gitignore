@@ -20,3 +20,11 @@ logs/
  
 # Secrets
 .env
+
+
+# DuckDB databases (rebuilt by dbt)
+*.duckdb
+*.duckdb.wal
+
+# Raw data (re-download with scripts/download_data.py)
+data/raw/*
