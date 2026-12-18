@@ -16,6 +16,8 @@ models:
           the same job shows up in repeated searches.
       - name: job_title
         description: Job title as written in the posting, e.g. "Senior Data Engineer".
+        data_tests:
+          - not_null
       - name: company_name
         description: Name of the hiring company.
       - name: job_location
@@ -32,6 +34,8 @@ models:
           the posting did not say it was remote.
       - name: search_date
         description: Date the scrape was run.
+        data_tests:
+          - not_null
       - name: search_term
         description: >
           Role searched for to find the posting: "Data Analyst",
@@ -51,10 +55,14 @@ models:
         description: >
           First day of the month the searches were run in (search_date rounded
           down to the month), e.g. 2025-07-01.
+        data_tests:
+          - not_null
       - name: role
         description: >
           Role searched for (search_term from job_postings): "Data Analyst",
           "Data Engineer" or "Data Scientist".
+        data_tests:
+          - not_null
       - name: postings
         description: >
           Number of posting rows for that month and role. Not distinct jobs:
@@ -73,6 +81,9 @@ models:
         description: >
           Job location as free text, e.g. "New York, NY" or "Singapore".
           "Anywhere" means remote jobs.
+        data_tests:
+          - unique
+          - not_null
       - name: postings
         description: >
           Number of posting rows at that location. Not distinct jobs:
@@ -83,14 +94,13 @@ models:
       Monthly totals across all roles, with how many postings were remote.
       One row per month. Built from jobs_per_month (totals) and job_postings (remote counts).
       A month with no remote postings would be left out, because the two are joined with an inner join.
-    config:              # same level as description and columns
-      persist_docs:
-        relation: true
-        columns: true
     columns:
       - name: month
         description: >
           First day of the month the searches were run in, e.g. 2025-07-01.
+        data_tests:
+          - unique
+          - not_null
       - name: total_postings
         description: >
           Number of posting rows that month, all roles combined (sum of postings
