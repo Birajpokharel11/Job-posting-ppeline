@@ -3,3 +3,10 @@ dbt_internal_packages/
 logs/
 target/
 .env
+
+
+# dbt generated files
+
+.user.yml
+
+
